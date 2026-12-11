@@ -1,0 +1,107 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="dashboard-page">
+    <section class="dashboard-header">
+        <div>
+            <p class="dashboard-eyebrow">Overview</p>
+            <h1>Good morning, Alex</h1>
+            <p class="text-muted mb-0">Here is what is happening with your workspace today.</p>
+        </div>
+        <div class="dashboard-actions">
+            <button class="icon-button" type="button" aria-label="Notifications">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 11h4" /></svg>
+            </button>
+            <button class="profile-button" type="button" aria-label="Open profile menu">
+                <span class="profile-avatar">AM</span>
+                <span class="profile-name">Alex Morgan</span>
+            </button>
+        </div>
+    </section>
+
+    <section class="metric-grid" aria-label="Key metrics">
+        <article class="metric-card">
+            <div class="metric-icon metric-icon-blue">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            </div>
+            <div>
+                <p class="metric-label">Total users</p>
+                <div class="metric-value-row"><strong>24,780</strong><span class="trend trend-up">+12.5%</span></div>
+            </div>
+        </article>
+
+        <article class="metric-card">
+            <div class="metric-icon metric-icon-purple">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16l4-4 3 3 6-7" /></svg>
+            </div>
+            <div>
+                <p class="metric-label">Revenue</p>
+                <div class="metric-value-row"><strong>$86,420</strong><span class="trend trend-up">+8.2%</span></div>
+            </div>
+        </article>
+
+        <article class="metric-card">
+            <div class="metric-icon metric-icon-green">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7Zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7Z" /></svg>
+            </div>
+            <div>
+                <p class="metric-label">Conversions</p>
+                <div class="metric-value-row"><strong>3,842</strong><span class="trend trend-up">+5.7%</span></div>
+            </div>
+        </article>
+
+        <article class="metric-card">
+            <div class="metric-icon metric-icon-orange">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+            </div>
+            <div>
+                <p class="metric-label">Avg. session</p>
+                <div class="metric-value-row"><strong>4m 32s</strong><span class="trend trend-down">-2.1%</span></div>
+            </div>
+        </article>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="panel revenue-panel">
+            <div class="panel-header">
+                <div><p class="panel-kicker">Performance</p><h2>Revenue overview</h2></div>
+                <select class="period-select" aria-label="Revenue period"><option>Last 7 days</option><option>Last 30 days</option><option>Last year</option></select>
+            </div>
+            <div class="chart-summary"><strong>$86,420</strong><span class="trend trend-up">+8.2%</span></div>
+            <div class="chart" aria-label="Revenue chart">
+                <div class="chart-grid"><span></span><span></span><span></span><span></span></div>
+                <svg class="line-chart" viewBox="0 0 700 220" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c63ff" stop-opacity=".22"/><stop offset="1" stop-color="#6c63ff" stop-opacity="0"/></linearGradient></defs>
+                    <path class="chart-area" d="M0 176 C55 172 78 122 130 137 S210 166 260 118 S338 64 390 92 S475 148 530 86 S625 52 700 28 L700 220 L0 220 Z" />
+                    <path class="chart-line" d="M0 176 C55 172 78 122 130 137 S210 166 260 118 S338 64 390 92 S475 148 530 86 S625 52 700 28" />
+                </svg>
+                <div class="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            </div>
+        </article>
+
+        <article class="panel activity-panel">
+            <div class="panel-header"><div><p class="panel-kicker">Recent</p><h2>Activity</h2></div><a href="#">View all</a></div>
+            <div class="activity-list">
+                <div class="activity-item"><span class="activity-dot dot-purple"></span><div><strong>New subscription</strong><p>Sarah Chen joined Pro plan</p></div><time>2m</time></div>
+                <div class="activity-item"><span class="activity-dot dot-green"></span><div><strong>Payment received</strong><p>$1,240 from Acme Inc.</p></div><time>18m</time></div>
+                <div class="activity-item"><span class="activity-dot dot-blue"></span><div><strong>Report exported</strong><p>Monthly report completed</p></div><time>1h</time></div>
+                <div class="activity-item"><span class="activity-dot dot-orange"></span><div><strong>New team member</strong><p>James Wilson was invited</p></div><time>3h</time></div>
+            </div>
+        </article>
+    </section>
+
+    <section class="panel table-panel">
+        <div class="panel-header"><div><p class="panel-kicker">Customers</p><h2>Recent transactions</h2></div><button class="secondary-button" type="button">Export</button></div>
+        <div class="table-responsive">
+            <table class="dashboard-table">
+                <thead><tr><th>Customer</th><th>Plan</th><th>Status</th><th>Date</th><th class="text-end">Amount</th></tr></thead>
+                <tbody>
+                    <tr><td><div class="customer"><span class="customer-avatar avatar-purple">SC</span><div><strong>Sarah Chen</strong><small>sarah@example.com</small></div></div></td><td>Professional</td><td><span class="status status-paid">Paid</span></td><td>Dec 11, 2026</td><td class="text-end"><strong>$240.00</strong></td></tr>
+                    <tr><td><div class="customer"><span class="customer-avatar avatar-blue">JW</span><div><strong>James Wilson</strong><small>james@example.com</small></div></div></td><td>Business</td><td><span class="status status-paid">Paid</span></td><td>Dec 10, 2026</td><td class="text-end"><strong>$480.00</strong></td></tr>
+                    <tr><td><div class="customer"><span class="customer-avatar avatar-orange">MB</span><div><strong>Maya Brown</strong><small>maya@example.com</small></div></div></td><td>Starter</td><td><span class="status status-pending">Pending</span></td><td>Dec 09, 2026</td><td class="text-end"><strong>$120.00</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
