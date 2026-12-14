@@ -9,10 +9,7 @@ namespace mywebapp.Controllers
     {
         private readonly AppDbContext _context;
 
-        public AuthController(AppDbContext context)
-        {
-            _context = context;
-        }
+        public AuthController(AppDbContext context) => _context = context;
 
         [HttpGet]
         public IActionResult Login()
@@ -27,7 +24,7 @@ namespace mywebapp.Controllers
             var user = await _context.Users.SingleOrDefaultAsync(u =>
                 u.Username == username &&
                 u.Email == email &&
-                u.password == password);
+                u.Password == password);
 
             if (user == null)
             {
@@ -98,7 +95,7 @@ namespace mywebapp.Controllers
             {
                 Username = normalizedUsername,
                 Email = normalizedEmail,
-                password = password
+                Password = password
             });
 
             await _context.SaveChangesAsync();

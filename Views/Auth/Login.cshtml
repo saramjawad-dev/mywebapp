@@ -1,111 +1,48 @@
-﻿    <style>
-        body {
-            background: linear-gradient(135deg, #00171f, #003459, #007ea7);
-            font-family: Arial, sans-serif;
-        }
+﻿@{
+    ViewData["Title"] = "Log in";
+}
 
-        .login-wrapper {
-            min-height: calc(100vh - 180px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+<div class="container py-5">
+    <div class="mx-auto" style="max-width: 420px;">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h2 class="h4 mb-3 text-center">Log in</h2>
 
-        .login-card {
-            background: white;
-            width: 100%;
-            max-width: 420px;
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-        }
+                <form asp-action="Login" asp-controller="Account" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
 
-        .login-title {
-            color: #003459;
-            font-weight: bold;
-        }
+                    <div class="mb-3">
+                        <label for="Username" class="form-label">Username</label>
+                        <input id="Username" name="Username" type="text" class="form-control" autocomplete="username" placeholder="Enter your username" required />
+                    </div>
 
-        .form-control {
-            padding: 12px;
-            border-radius: 8px;
-        }
+                    <div class="mb-3">
+                        <label for="Email" class="form-label">Email</label>
+                        <input id="Email" name="Email" type="email" class="form-control" autocomplete="email" placeholder="name@example.com" required />
+                    </div>
 
-        .form-control:focus {
-            border-color: #007ea7;
-            box-shadow: 0 0 5px rgba(0,126,167,0.3);
-        }
+                    <div class="mb-3">
+                        <label for="Password" class="form-label">Password</label>
+                        <input id="Password" name="Password" type="password" class="form-control" autocomplete="current-password" placeholder="Enter your password" required />
+                    </div>
 
-        .btn-login {
-            background: #007ea7;
-            color: white;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            border: none;
-        }
+                    <div class="mb-3 form-check">
+                        <input id="RememberMe" name="RememberMe" type="checkbox" value="true" class="form-check-input" />
+                        <label for="RememberMe" class="form-check-label">Remember me</label>
+                    </div>
 
-        .btn-login:hover {
-            background: #003459;
-            color: white;
-        }
-    </style>
+                    <button type="submit" class="btn btn-primary w-100">Log in</button>
+                </form>
 
-    <div class="login-wrapper">
-        <div class="login-card">
+                <hr class="my-4" />
 
-        <div class="text-center mb-4">
-            <h2 class="login-title">Welcome Back!</h2>
-            <p class="text-muted">Please login to your account</p>
-        </div>
-
-        <form asp-controller="Auth" asp-action="Login" method="post">
-
-            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
-
-            <!-- Username -->
-            <div class="mb-3">
-                <label class="form-label">Username</label>
-                <input type="text"
-                       name="Username"
-                       class="form-control"
-                       placeholder="Enter your username"
-                       required>
+                <p class="text-center small mb-0">
+                    Don't have an account?
+                    <a asp-action="Registration" asp-controller="Auth" asp-route-returnUrl="@ViewData["ReturnUrl"]" class="text-decoration-none">
+                        Create one
+                    </a>
+                </p>
             </div>
-
-            <!-- Email -->
-            <div class="mb-3">
-                <label class="form-label">Email Address</label>
-                <input type="email"
-                       name="Email"
-                       class="form-control"
-                       placeholder="Enter your email"
-                       required>
-            </div>
-
-            <!-- Password -->
-            <div class="mb-4">
-                <label class="form-label">Password</label>
-                <input type="password"
-                       name="Password"
-                       class="form-control"
-                       placeholder="Enter your password"
-                       required>
-            </div>
-
-            <!-- Login Button -->
-            <div class="d-grid">
-                <button type="submit" class="btn btn-login">
-                    Login
-                </button>
-            </div>
-
-        </form>
-
-        <p class="text-center mt-4 mb-0 text-muted">
-            Don't have an account?
-           <a asp-action="Registeration"
-               class="text-decoration-none">Register</a>
-        </p>
-
         </div>
     </div>
+</div>
