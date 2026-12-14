@@ -8,17 +8,22 @@
             <div class="card-body p-4">
                 <h2 class="h4 mb-3 text-center">Log in</h2>
 
-                <form asp-action="Login" asp-controller="Account" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+                @if (TempData["SuccessMessage"] is string successMessage)
+                {
+                    <div class="alert alert-success py-2 small" role="alert">@successMessage</div>
+                }
+
+                <form asp-action="Login" asp-controller="Auth" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
                     <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
 
                     <div class="mb-3">
                         <label for="Username" class="form-label">Username</label>
-                        <input id="Username" name="Username" type="text" class="form-control" autocomplete="username" placeholder="Enter your username" required />
+                        <input id="Username" name="Username" value="@ViewData["Username"]" type="text" class="form-control" autocomplete="username" placeholder="Enter your username" required />
                     </div>
 
                     <div class="mb-3">
                         <label for="Email" class="form-label">Email</label>
-                        <input id="Email" name="Email" type="email" class="form-control" autocomplete="email" placeholder="name@example.com" required />
+                        <input id="Email" name="Email" value="@ViewData["Email"]" type="email" class="form-control" autocomplete="email" placeholder="name@example.com" required />
                     </div>
 
                     <div class="mb-3">
